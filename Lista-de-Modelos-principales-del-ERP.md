@@ -15,4 +15,4 @@
 
 # Proveïdors i Clients
 * ResPartner: Totes les fitxes de persones
-* ResPartner: Fitxes d'adreçes de client
+* ResPartnerAddress: Fitxes d'adreçes de client
