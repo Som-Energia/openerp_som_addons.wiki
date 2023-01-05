@@ -13,7 +13,7 @@
 * `/<string:model>/<string:method>`
 * `/<string:model>/<int:obj_id>/<string:method>`
 
-Donde model será siempre en CamelCase, por ejemplo el modelo res.partner, en la API el recurso serà ResPartner. Para más información, ver [lista de modelos del ERP](lista-modelos-erp)
+Donde model será siempre en CamelCase, por ejemplo el modelo res.partner, en la API el recurso serà ResPartner. Para más información, ver [lista de modelos del ERP](Llista-de-Models-principals-del-ERP)
 
 ## Autenificación (/token)
 
