@@ -5,7 +5,7 @@
 * PATCH (Modificación de recursos)
 * UNLINK (Eliminación de recursos)
 
-##API
+## API
 
 * `/token`
 * `/<string:model>`
@@ -19,16 +19,16 @@ Donde model será siempre en CamelCase, por ejemplo el modelo res.partner, en la
 
 Se obtiene un token a través de autentificación [Basic](https://es.wikipedia.org/wiki/Autenticaci%C3%B3n_de_acceso_b%C3%A1sica) ([RFC 7617](https://tools.ietf.org/html/rfc7617#section-2))
 
-```bash
+```http
 GET http://localhost:8067/token
 Authorization: Basic admin admin
 ```
 
 A partir de este momento todas las peticiones las podemos hacer con el token de la forma
 
-##Obtención de múltiples recursos (/<string:model>)
+## Obtención de múltiples recursos (/<string:model>)
 
-```
+```http
 GET  http://localhost:8067/ResPartner?filter=[('customer', '=', True)]&schema=name,vat,address.email
 Authorization: token XXXXXXXXXX
 ```
@@ -41,8 +41,11 @@ Authorization: token XXXXXXXXXX
 * offset: Des de que registro queremos empezar, por defecto es 0. (para la paginación)
 
 ### Resultado
+
 Esto nos devuelve el siguiente JSON
-´´´json
+
+```http
+
 {
   "items": [
     {
@@ -93,7 +96,8 @@ Esto nos devuelve el siguiente JSON
   "n_items": 4,
   "offset": 0
 }
-´´´
+
+```
 
 Donde:
 
@@ -107,40 +111,45 @@ POST http://localhost:8067/ResPartner
 Authorization: token {{auth_token}}
 Content-Type: application/json
 
-´´´
+```http
 {
   "name": "Un partner"
 }
-´´´
+```
 
 ### Resultado
-´´´
+
+```http
 {
   "id": 24,
   "status": "OK"
 }
-´´´
+```
 
 ## Obtención de un recurso (/<string:model>/<int:obj_id>)
+
 Igual que el de múltiples recursos pero en la URL hay el id del recurso y también le podemos pasar el schema
 
-´´´
+```http
 GET http://localhost:8067/ResPartner/1?schema=name,vat
 Authorization: token XXXXXXXXXX
-´´´
+```
 
 ### Respuesta
+
 Nos devuelve el JSON del recurso directamente
-´´´json
+```http
 {
   "id": 1,
   "name": "Tiny sprl",
   "vat": "ESA31896889"
 }
-´´´
+```
+
 
 ## Modificación de un recurso (/<string:model>/<int:obj_id>)
-´´´json
+
+```http
 PATCH http://localhost:8067/ResPartner/10
 Authorization: token {{auth_token}}
 Content-Type: application/json
@@ -148,11 +157,12 @@ Content-Type: application/json
 {
   "credit_limit": 200
 }
-´´´
+```
+
 
 Podemos hacer modificaciones también de modelos relacionados des del propio recurso, por ejemplo añadir una dirección a un partner
 
-´´´json
+```http
 PATCH http://localhost:8067/ResPartner/15
 Authorization: token {{auth_token}}
 Content-Type: application/json
@@ -165,10 +175,12 @@ Content-Type: application/json
     }
   ]
 }
-´´´
+```
+
 
 O modificar una dirección de un partner que ya exista
 
+```http
 PATCH http://localhost:8067/ResPartner/15
 Authorization: token {{auth_token}}
 Content-Type: application/json
@@ -182,17 +194,19 @@ Content-Type: application/json
     }
   ]
 }
+```
 
 ## Llamar un método de un objecto (/<string:model>/<string:method>)
 
-´´´
+```http
 POST http://localhost:8067/ResPartner/fields_get
 Authorization: token {{auth_token}}
-´´´
+```
+
 
 Si queremos pasar parámetros a la función, los podemos pasar utilizando el contenido del POST con un json y la propiedad args:
 
-´´´
+```http
 POST http://localhost:8067/ResPartner/fields_get
 Authorization: token {{auth_token}}
 Content-Type: application/json
@@ -200,11 +214,13 @@ Content-Type: application/json
 {
   "args": [["name", "active", "vat"]]
 }
-´´´
+```
+
 
 ### Respuesta
+
 I nos devuelve la respuesta en un json dentro de la propiedad res:
-´´´
+```http
 {
   "res": {
     "active": {
@@ -227,36 +243,40 @@ I nos devuelve la respuesta en un json dentro de la propiedad res:
     }
   }
 }
-´´´
+```
+
 
 ## Llamar un método de un objecto (/<string:model>/<int:obj_id>/<string:method>)
 
 És el mismo que el de llamar a una función, pero lo estamos haciendo directamente a un recurso (obj_id)
 
-´´´
+```http
 POST http://localhost:8067/ResPartner/1/gen_next_ref
 Authorization: token {{auth_token}}
-´´´
+```
+
 
 ### Respuesta
 
-´´´
+```http
 {
   "res": true
 }
-´´´
+```
+
 
 ### Eliminación de un recurso (<string:model>/<int:obj_id>)
 Para eliminar un recurso podemos utilizar el método DELETE de HTTP de la siguiente forma
 
-´´´
+```http
 DELETE http://localhost:8067/ResPartner/25
 Authorization: token {{auth_token}}
-´´´
+```
+
 
 ### Respuesta
-´´´
+```http
 {
   "status": "OK"
 }
-´´´
+```
